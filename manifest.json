@@ -1,0 +1,14 @@
+{
+  "name": "PDF → Excel | Alimi",
+  "short_name": "PDF→Excel",
+  "description": "PDF-Dateien kostenlos in Excel umwandeln — by Alimi Webdesign & Marketing",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060c24",
+  "theme_color": "#060c24",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png",     "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
