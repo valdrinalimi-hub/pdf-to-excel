@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jazz am See – Glattpark Opfikon 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .flyer {
+    width: 800px;
+    min-height: 1130px;
+    background: linear-gradient(165deg, #0a0e2e 0%, #0d1b4b 25%, #1a2a5e 45%, #0f3460 60%, #16213e 80%, #0a0e2e 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+  }
+
+  /* Background decorative elements */
+  .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .bg-circle-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,165,0,0.08) 0%, transparent 70%);
+    top: -100px; right: -150px;
+  }
+  .bg-circle-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,180,255,0.06) 0%, transparent 70%);
+    bottom: 100px; left: -100px;
+  }
+  .bg-wave {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(ellipse at 70% 30%, rgba(255,140,0,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 70%, rgba(0,100,255,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Musical note decoration */
+  .music-notes {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .note {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.08;
+    color: #FFD700;
+    font-family: serif;
+  }
+
+  /* Header strip */
+  .header-strip {
+    background: linear-gradient(90deg, #FFB800, #FF6B00);
+    padding: 12px 40px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #0a0e2e;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  .content {
+    padding: 36px 44px 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Logo area */
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .the-beach-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .the-beach-badge strong {
+    display: block;
+    color: rgba(255,255,255,0.9);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .free-entry-badge {
+    background: linear-gradient(135deg, #00C896, #00A878);
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(0,200,150,0.4);
+  }
+
+  /* Main title */
+  .main-title {
+    text-align: center;
+    margin: 8px 0 4px;
+    line-height: 0.85;
+  }
+  .title-jazz {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 148px;
+    color: #FFD700;
+    letter-spacing: 4px;
+    text-shadow: 0 0 60px rgba(255,215,0,0.3), 4px 4px 0px rgba(255,100,0,0.3);
+    display: block;
+    line-height: 1;
+  }
+  .title-am {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 90px;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 12px;
+    display: block;
+    line-height: 1.1;
+  }
+  .title-see {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 148px;
+    color: #FFD700;
+    letter-spacing: 4px;
+    text-shadow: 0 0 60px rgba(255,215,0,0.3), 4px 4px 0px rgba(255,100,0,0.3);
+    display: block;
+    line-height: 1;
+  }
+  .title-more {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #FF6B00;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* Divider */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.4), rgba(255,107,0,0.6), rgba(255,215,0,0.4), transparent);
+    margin: 20px 0;
+  }
+
+  /* Time info */
+  .time-info {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .time-main {
+    font-size: 17px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 1px;
+  }
+  .time-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Street food */
+  .streetfood-banner {
+    background: rgba(255,215,0,0.07);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 10px;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .streetfood-banner span {
+    color: #FFD700;
+  }
+
+  /* Program section */
+  .program-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .day-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .day-header {
+    padding: 12px 18px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0a0e2e;
+  }
+  .day-header.friday {
+    background: linear-gradient(90deg, #FFB800, #FF8C00);
+  }
+  .day-header.saturday {
+    background: linear-gradient(90deg, #FF6B00, #FF3D00);
+  }
+  .day-acts {
+    padding: 14px 18px;
+  }
+  .act-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .act-row:last-child { border-bottom: none; }
+  .act-time {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFB800;
+    min-width: 78px;
+    letter-spacing: 0.3px;
+    padding-top: 1px;
+  }
+  .act-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.3;
+  }
+  .act-highlight {
+    display: inline-block;
+    background: rgba(255,107,0,0.2);
+    border: 1px solid rgba(255,107,0,0.3);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FF8C00;
+    padding: 2px 6px;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Sunday card */
+  .sunday-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .sunday-header {
+    padding: 10px 18px;
+    background: linear-gradient(90deg, rgba(100,180,255,0.25), rgba(80,140,255,0.2));
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.9);
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .sunday-content {
+    padding: 12px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sunday-icon { font-size: 20px; opacity: 0.8; }
+  .sunday-desc { font-weight: 500; line-height: 1.4; }
+  .sunday-desc strong { color: rgba(255,255,255,0.9); }
+
+  /* Footer */
+  .footer-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 16px 0 14px;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .footer-left {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+  .footer-left strong {
+    display: block;
+    color: rgba(255,255,255,0.55);
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .footer-logos {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .logo-badge {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+  .logo-badge span {
+    display: block;
+    font-size: 8px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  /* Accent lines */
+  .accent-line-left {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #FFB800, #FF6B00, transparent);
+  }
+
+  /* Print button */
+  .print-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #FFB800, #FF6B00);
+    border: none;
+    border-radius: 50px;
+    color: #0a0e2e;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    .flyer { border-radius: 0; box-shadow: none; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div>
+  <div class="flyer">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-wave"></div>
+    <div class="accent-line-left"></div>
+
+    <!-- Music notes decoration -->
+    <div class="music-notes">
+      <span class="note" style="top:8%;left:5%;font-size:28px;">♪</span>
+      <span class="note" style="top:15%;right:8%;font-size:22px;">♫</span>
+      <span class="note" style="top:35%;left:3%;font-size:16px;">♩</span>
+      <span class="note" style="top:55%;right:5%;font-size:24px;">♬</span>
+      <span class="note" style="top:75%;left:6%;font-size:18px;">♪</span>
+      <span class="note" style="top:85%;right:7%;font-size:20px;">♩</span>
+    </div>
+
+    <!-- Header strip -->
+    <div class="header-strip">26. + 27. Juni 2026 &nbsp;·&nbsp; Glattpark Opfikon</div>
+
+    <div class="content">
+      <!-- Logo row -->
+      <div class="logo-row">
+        <div class="the-beach-badge">
+          <strong>the beach</strong>
+          a for member event
+        </div>
+        <div class="free-entry-badge">✓ Freier Eintritt</div>
+      </div>
+
+      <!-- Main title -->
+      <div class="main-title">
+        <span class="title-jazz">JAZZ</span>
+        <span class="title-am">AM</span>
+        <span class="title-see">SEE</span>
+        <span class="title-more">— and more —</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Time -->
+      <div class="time-info">
+        <div class="time-main">Freitag &amp; Samstag &nbsp;|&nbsp; 17:00 – 23:00 Uhr</div>
+        <div class="time-sub">Essen, trinken und geniessen bei freiem Eintritt</div>
+      </div>
+
+      <!-- Streetfood -->
+      <div class="streetfood-banner">
+        🍕 <span>Streetfoodfestival</span> &nbsp;— jeweils ab 17:00 Uhr geöffnet
+      </div>
+
+      <!-- Program -->
+      <div class="program-grid">
+        <!-- Friday -->
+        <div class="day-card">
+          <div class="day-header friday">Freitag 26. Juni</div>
+          <div class="day-acts">
+            <div class="act-row">
+              <div class="act-time">19:00 – 20:30</div>
+              <div>
+                <div class="act-name">Super Swing Trio</div>
+              </div>
+            </div>
+            <div class="act-row">
+              <div class="act-time">21:00 – 22:30</div>
+              <div>
+                <div class="act-name">Giorgia Camurati</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saturday -->
+        <div class="day-card">
+          <div class="day-header saturday">Samstag 27. Juni</div>
+          <div class="day-acts">
+            <div class="act-row">
+              <div class="act-time">19:00 – 20:00</div>
+              <div>
+                <div class="act-name">North-z Judy</div>
+              </div>
+            </div>
+            <div class="act-row">
+              <div class="act-time">20:15 – 20:45</div>
+              <div>
+                <div class="act-name">Feuershow mit Abendrotfeuer</div>
+                <span class="act-highlight">🔥 Feuershow</span>
+              </div>
+            </div>
+            <div class="act-row">
+              <div class="act-time">21:00 – 22:30</div>
+              <div>
+                <div class="act-name">DJ Jamie Lewis<br>+ Billie Brown</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sunday -->
+      <div class="sunday-card">
+        <div class="sunday-header">☀ Sonntag 28. Juni · 10:00 Uhr</div>
+        <div class="sunday-content">
+          <div class="sunday-icon">⛪</div>
+          <div class="sunday-desc">
+            Gottesdienst mit den <strong>Sixpack Stompers</strong>
+            &nbsp;–&nbsp; Quiche, Wein und Bier
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-divider"></div>
+      <div class="footer">
+        <div class="footer-left">
+          <strong>Veranstalter</strong>
+          Quartiersverein Glattpark &amp; Kulturkommission Opfikon<br>
+          Mit freundlicher Unterstützung
+        </div>
+        <div class="footer-logos">
+          <div class="logo-badge">
+            <span>Medienpartner</span>
+            Stadt-Anzeiger
+          </div>
+          <div class="logo-badge">
+            <span>Unterstützt von</span>
+            Stadt Opfikon
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">🖨 Drucken / Als PDF speichern</button>
+</div>
+
+</body>
+</html>
